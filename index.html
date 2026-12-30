@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foxler Pens: corporate pens and gifts, Delhi</title>
+<meta name="claude:search" content="Draft animated website for Foxler Pens, a pen and corporate gift business in Delhi. A pen assembles on scroll, visitors engrave their name on it, browse four product ranges and prepare an enquiry. Midnight blue and gold showroom style.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5f8;--fg:#10182e;--card:#fff;--line:#d5d9e4;--gold:#d4af61;--night:#070b17;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1326;--fg:#eceef5;--card:#151d35;--line:#2a3454;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1326;--fg:#eceef5;--card:#151d35;--line:#2a3454;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--fg);font:17px/1.65 Manrope,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--night);z-index:10}
+h1,h2,h3,.logo{font-family:"Playfair Display",Georgia,serif;line-height:1.1}
+a{color:inherit;text-decoration:none}
+.w{max-width:1080px;margin:auto;padding:0 22px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--night);color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;padding-top:14px;padding-bottom:14px;align-items:center}
+.logo{font-size:1.5rem;margin-right:auto;color:var(--gold)}
+.stage{background:var(--night);color:#fff}
+.pin{position:relative;min-height:540px;overflow:hidden;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:center;gap:30px;padding:60px max(22px,calc((100% - 1036px)/2));background:radial-gradient(ellipse at 75% 50%,#2a3d75,var(--night) 70%)}
+.pin .copy,.pin .art{position:relative;min-width:0}
+.pin .copy p{margin:16px 0 26px}
+.pin .btn{margin:0 10px 10px 0}
+.pin .ghost{background:none;color:#fff;border:1px solid var(--gold)}
+.copy.swap>*{animation:bleed 1s both}
+@keyframes bleed{from{filter:blur(10px);opacity:0;clip-path:circle(0 at 0 50%)}to{filter:blur(0);clip-path:circle(150% at 0 50%)}}
+.pin .pen{width:100%;--p:1;margin:40px 0}
+#ink{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.pin .ink{width:100%;animation:draw 2.5s .8s both}
+@keyframes draw{from{stroke-dashoffset:1}}
+.dots{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:10px}
+.dots button{width:36px;height:6px;padding:0;background:#ffffff40}
+.dots button[aria-pressed=true]{background:var(--gold)}
+h1{font-size:clamp(2.4rem,7vw,5.2rem);animation:rise 1.2s both}
+.pin p{color:#bfc6dc;margin:14px 20px 0;animation:rise 1.2s .25s both}
+.pen{display:flex;align-items:center;height:64px;width:min(860px,88vw);margin:56px auto 24px;transform:rotate(calc(-8deg * (1 - var(--p,0))));filter:drop-shadow(0 24px 18px #000a)}
+.pen i{display:block;height:100%;translate:calc(var(--x) * (1 - var(--p,0))) calc(var(--y) * (1 - var(--p,0)))}
+.tip{width:8%;background:linear-gradient(#f7e3ac,#a8833a 60%,#6d5220);clip-path:polygon(0 50%,100% 8%,100% 92%);--x:-22vw;--y:70px}
+.grip{width:14%;background:repeating-linear-gradient(90deg,#8a6c2e 0 3px,#e3c57c 3px 8px);--x:-9vw;--y:-90px}
+.barrel{flex:1;min-width:0;--x:0px;--y:80px;background:linear-gradient(#3a548f,#14213d 45%,#060a16);display:flex!important;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;font-style:normal;font-weight:700;letter-spacing:.12em;color:#f0d594;position:relative;font-size:clamp(.7rem,2.4vw,1.2rem)}
+.barrel::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,#fff5 50%,transparent 60%);animation:shine 3.5s infinite}
+.cap{width:18%;background:linear-gradient(#f7e3ac,#b48d40 55%,#6d5220);border-radius:0 32px 32px 0;--x:22vw;--y:-60px}
+.ink{width:min(600px,80vw);margin:auto;fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,0))}
+.band{overflow:hidden;background:var(--gold);color:#10182e;font-weight:700;padding:12px 0;white-space:nowrap}
+.band div{display:inline-block;animation:run 22s linear infinite}
+.band span{margin:0 28px}
+section{padding-top:90px}
+h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);padding:30px;transition:transform .2s,border-color .2s}
+.card:hover{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px);border-color:var(--gold)}
+.card h3{font-size:1.6rem;margin-bottom:8px}
+.card button{margin-top:18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px;padding:0;list-style:none}
+.steps li{border-top:2px solid var(--gold);padding-top:16px}
+input,textarea{font:inherit;width:100%;padding:13px;border:1px solid var(--line);background:var(--card);color:var(--fg);margin:4px 0 14px}
+button,.btn{font:inherit;font-weight:700;cursor:pointer;background:var(--gold);color:#10182e;border:0;padding:12px 24px;display:inline-block}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.js .rv{opacity:0;translate:0 40px;transition:opacity .8s,translate .8s}
+.js .rv.on{opacity:1;translate:0 0}
+footer{background:var(--night);color:#bfc6dc;padding:40px 0;margin-top:90px;font-size:.9rem}
+.fly{position:absolute;bottom:-160px;width:8px;height:130px;border-radius:8px;background:linear-gradient(#d4af61 25%,#2d4270 25%);opacity:.35;animation:fly linear infinite;pointer-events:none}
+@keyframes fly{to{transform:translateY(calc(-100vh - 320px)) rotate(220deg)}}
+.bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+.card{animation:pop .6s both}
+.card:nth-child(2){animation-delay:.1s}.card:nth-child(3){animation-delay:.2s}.card:nth-child(4){animation-delay:.3s}
+@keyframes pop{from{opacity:0;scale:.92}}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.pick button{background:none;color:var(--fg);border:1px solid var(--gold)}
+.pick button[aria-pressed=true]{background:var(--gold);color:#10182e}
+.slider{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(85%,340px);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:8px 0 16px}
+.slider .card{animation:none;scroll-snap-align:start;min-height:320px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;border-top:6px solid var(--gold)}
+.slider .card button{margin-top:auto}
+.arrows{display:flex;justify-content:flex-end;gap:10px}
+.arrows[hidden]{display:none}
+.arrows button:disabled{opacity:.35;cursor:default}
+.stack{grid-template-columns:1fr}
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px;margin:8px 0 20px}
+.item{background:var(--card);border:1px solid var(--line);padding:18px;animation:pop .5s both;transition:transform .2s,border-color .2s}
+.item:hover{transform:translateY(-5px);border-color:var(--gold)}
+.item h3{font-size:1.15rem;margin-bottom:6px}
+.item a{text-decoration:underline;margin-right:14px}
+.item button{padding:5px 12px}
+.shot{display:grid;place-items:center;aspect-ratio:1;background:#fff;color:#10182e;margin:0 0 12px!important;text-decoration:none!important;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:contain}
+.shot{width:100%;border:0;padding:0!important;cursor:zoom-in}
+#zoom{margin:auto;border:0;padding:0;max-width:94vw;background:none}
+#zoom img{display:block;max-width:94vw;max-height:90vh}
+#zoom::backdrop{background:#000d}
+@media (max-width:640px){
+html{scroll-padding-top:calc(96px + env(safe-area-inset-top,0px))}
+.w{padding:0 16px}
+nav{gap:0 4px;justify-content:space-between;padding-top:8px;padding-bottom:4px}
+.logo{width:100%;font-size:1.35rem}
+nav a:not(.logo){font-size:.9rem;padding:8px 0}
+.pin{min-height:0;padding:36px 16px 48px;gap:10px}
+.pin .pen{margin:20px 0;height:52px}
+section{padding-top:56px}
+h2{margin-bottom:18px}
+button,.btn{min-height:44px}
+.pin .btn{display:block;text-align:center;margin:0 0 10px}
+#wa,#more,#oform .acts button{width:100%}
+.slider{grid-auto-columns:82%}
+.card{padding:22px}
+.pick{display:grid;grid-template-columns:1fr 1fr}
+.pick button{padding:10px 8px}
+.cat{grid-template-columns:1fr 1fr;gap:10px}
+.item{padding:8px;display:flex;flex-direction:column;min-width:0}
+.item h3{font-size:1rem;overflow-wrap:anywhere}
+.item p{font-size:.8rem;line-height:1.4;margin-bottom:10px}
+.item [data-m]{margin-top:auto;width:100%;padding:8px}
+footer{margin-top:56px}
+}
+.dots button{min-height:6px}
+@keyframes rise{from{opacity:0;translate:0 30px}}
+@keyframes shine{from{translate:-100% 0}to{translate:100% 0}}
+@keyframes run{to{translate:-50% 0}}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important;scroll-behavior:auto}.stage{height:auto}}
+#order{margin:auto;width:min(560px,94vw);max-height:90vh;overflow:auto;border:1px solid var(--gold);background:var(--bg);color:var(--fg);padding:22px}
+#order::backdrop{background:#000b}
+#order h3{font-size:1.4rem;margin-bottom:12px}
+#order h4{margin:16px 0 8px}
+.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;max-height:38vh;overflow:auto;padding:4px}
+.packs label{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);background:var(--card);padding:8px;cursor:pointer;font-size:.85rem;line-height:1.3}
+.packs label:has(:checked){border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.packs img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff}
+.packs input{width:auto;margin:0;align-self:flex-start}
+#order .acts{display:flex;flex-wrap:wrap;gap:10px}
+#order .ghost{background:none;color:var(--fg);border:1px solid var(--gold)}
+</style>
+</head>
+<body>
+<header><nav class="w"><a class="logo" href="#top">Foxler</a><a href="#range">Collection</a><a href="#engrave">Your name</a><a href="#enquiry">Enquiry</a><a href="#visit">Visit</a></nav><div class="bar"></div></header>
+<div class="stage" id="top"><div class="pin">
+<div class="art"><div class="pen" aria-hidden="true"><i class="tip"></i><i class="grip"></i><i class="barrel">YOUR COMPANY</i><i class="cap"></i></div>
+<svg class="ink" viewBox="0 0 600 60" aria-hidden="true"><path pathLength="1" d="M5 40C60 0 90 60 150 30s80-25 130 5 90 20 130-10 110-5 180 5"/></svg></div>
+<div class="copy" style="order:-1"><h1>Your name, in every hand</h1><p>Corporate pens and gifting from Delhi.</p><a class="btn" href="#range">View the collection</a><a class="btn ghost" href="#enquiry">Prepare an enquiry</a></div>
+<div class="dots"><button aria-label="Slide 1" aria-pressed="true"></button><button aria-label="Slide 2" aria-pressed="false"></button><button aria-label="Slide 3" aria-pressed="false"></button></div>
+</div></div>
+<div class="band" aria-hidden="true"><div></div></div>
+<main class="w">
+<section id="range"><h2>The collection</h2><p>Swipe or use the arrows to browse.</p><div class="grid slider" id="slider" tabindex="0" aria-label="Product ranges">
+<article class="card"><h3>Metal pens</h3><p>For client gifts, events and senior staff. Models include Blaze, Condor and Horizon.</p><button data-p="Metal pens">View metal pens →</button></article>
+<article class="card"><h3>Plastic pens</h3><p>For conferences, schools and large handouts where quantity matters.</p><button data-p="Plastic pens">View plastic pens →</button></article>
+<article class="card"><h3>Key chain pens</h3><p>A pen paired with a key chain, a gift people keep close.</p><button data-p="Key chain pens">View key chain pens →</button></article>
+<article class="card"><h3>Packing materials</h3><p>Boxes and pouches, including cardboard, steel, velvet and PVC options.</p><button data-p="Packing">View packing materials →</button></article>
+</div><div class="arrows"><button id="prev" aria-label="Previous range">←</button><button id="next" aria-label="Next range">→</button></div></section>
+<section id="models"><h2>Our products</h2><div class="pick" id="tabs"></div><label for="find">Search by name or code</label><input id="find" placeholder="Hero or 24001"><p id="count" role="status"></p><div class="cat" id="cat"></div><button id="more">Show more</button></section>
+<section id="engrave" class="rv"><h2>See your name on it</h2><label for="name">Company name</label><input id="name" maxlength="26" placeholder="Your company">
+<div class="pen" style="--p:1;width:100%;margin:24px 0" aria-hidden="true"><i class="tip"></i><i class="grip"></i><i class="barrel">YOUR COMPANY</i><i class="cap"></i></div></section>
+<section class="rv"><h2>How to order</h2><ol class="steps"><li><h3>Choose</h3>Pick a pen range and packing.</li><li><h3>Brief</h3>Share your name, quantity and date.</li><li><h3>Confirm</h3>Agree price and printing with the store.</li></ol></section>
+<section id="enquiry" class="rv"><h2>Prepare an enquiry</h2>
+<label for="item">Product</label><input id="item" placeholder="Metal pens">
+<label for="pack">Packing</label><input id="pack" placeholder="Velvet pouch">
+<label for="qty">Quantity</label><input id="qty" inputmode="numeric" placeholder="500">
+<label for="msg">Notes</label><textarea id="msg" rows="3" placeholder="Printing, packing, delivery date"></textarea>
+<p>WhatsApp us on <a href="https://wa.me/918727020048" target="_blank" rel="noopener"><strong>87270 20048</strong></a>.</p>
+<p style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0"><button id="wa">Send on WhatsApp</button></p></section>
+<section id="visit" class="rv"><h2>Visit the store</h2><p>8798/7, Sidipura, Opposite Fire Station, Karol Bagh, Delhi 110005</p><p style="margin-top:18px"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=8798%2F7+Sidipura+Karol+Bagh+Delhi+110005">Open in Maps</a></p></section>
+</main>
+<dialog id="order" aria-labelledby="otitle"><form id="oform">
+<h3 id="otitle"></h3>
+<div id="pstep"><h4>1. Choose packing</h4><div class="packs" id="packs"></div></div>
+<h4><label for="oqty" id="qlabel">2. Enter quantity</label></h4><input id="oqty" type="number" min="1" step="1" inputmode="numeric" required placeholder="500">
+<div class="acts"><button type="submit">Send enquiry on WhatsApp</button><button type="button" class="ghost" id="oclose">Cancel</button></div>
+</form></dialog>
+<dialog id="zoom" aria-label="Product photo"><img id="big" alt="Product photo, tap to close"></dialog>
+<footer><div class="w">© Foxler Pens. WhatsApp enquiries: <a href="https://wa.me/918727020048" target="_blank" rel="noopener">87270 20048</a>. Draft website for review: confirm the address and product details before going live. Logos and messages shown on products only illustrate printing quality and placement; Foxler Pens does not claim to own them.</div></footer>
+<script>
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const stage=$('top');
+function move(){stage.style.setProperty('--p',1)}
+const slides=[['Your name, in every hand','Corporate pens and gifting from Delhi.'],['Metal pens for moments that matter','For client gifts, events and senior staff.'],['Packed and ready to present','Boxes and pouches to finish your corporate gift.']];
+let cur=0,timer;
+function show(n){cur=n;const c=document.querySelector('.copy');c.querySelector('h1').textContent=slides[n][0];c.querySelector('p').textContent=slides[n][1];c.classList.remove('swap');void c.offsetWidth;c.classList.add('swap');all('.dots button').forEach((d,i)=>d.setAttribute('aria-pressed',i===n))}
+function play(){if(!calm)timer=setInterval(()=>{if(!document.querySelector('.copy').matches(':hover,:focus-within'))show((cur+1)%3)},5000)}
+all('.dots button').forEach((d,i)=>d.onclick=()=>{clearInterval(timer);show(i);play()});play();
+addEventListener('scroll',()=>{const h=document.documentElement;document.querySelector('.bar').style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight)||0})`},{passive:true});
+function inkReveal(){const pin=document.body;if($('ink')||!innerWidth)return;const c=document.createElement('canvas');c.id='ink';c.setAttribute('aria-hidden','true');pin.append(c);
+const W=c.width=c.offsetWidth,H=c.height=c.offsetHeight,x=c.getContext('2d');
+x.fillStyle='#f4f1ea';x.fillRect(0,0,W,H);
+const R=Math.hypot(W,H)*.45;
+const drops=[[.5,.5,0,1],[.18,.3,.12,.7],[.82,.7,.2,.75],[.75,.18,.3,.6],[.22,.82,.36,.6],[.02,.02,.45,.5],[.98,.98,.45,.5],[.98,.04,.5,.5],[.04,.96,.5,.5]].map(d=>({d,n:Array.from({length:48},()=>.75+Math.random()*.5)}));
+function blob(o,r){x.beginPath();o.n.forEach((k,i)=>{const a=i/48*6.283;x.lineTo(o.d[0]*W+Math.cos(a)*r*k,o.d[1]*H+Math.sin(a)*r*k)});x.fill()}
+let start;
+requestAnimationFrame(function step(t){start=start||t;const p=(t-start)/2800;
+drops.forEach(o=>{const q=Math.min(1,Math.max(0,(p-o.d[2])/(1-o.d[2])));if(!q)return;const r=R*o.d[3]*q*q*1.3+6;
+x.globalCompositeOperation='source-atop';x.fillStyle='#0b1124';blob(o,r+10+30*q);
+x.globalCompositeOperation='destination-out';x.fillStyle='#000';blob(o,r);
+for(let i=0;i<2;i++){const a=Math.random()*6.283,m=r*(1.15+Math.random()*.25);x.beginPath();x.arc(o.d[0]*W+Math.cos(a)*m,o.d[1]*H+Math.sin(a)*m,2+Math.random()*5,0,6.283);x.fill()}});
+if(p<1)requestAnimationFrame(step);else{c.style.transition='opacity .5s';c.style.opacity=0;setTimeout(()=>c.remove(),600)}})}
+history.scrollRestoration='manual';
+inkReveal();
+addEventListener('pageshow',e=>{if(e.persisted)inkReveal()});
+addEventListener('load',inkReveal,{once:true});
+const slider=$('slider'),step=()=>slider.firstElementChild.offsetWidth+20;
+function ends(){const max=slider.scrollWidth-slider.clientWidth;$('prev').disabled=slider.scrollLeft<5;$('next').disabled=slider.scrollLeft>max-5;document.querySelector('.arrows').hidden=max<5}
+$('prev').onclick=()=>slider.scrollBy({left:-step(),behavior:'smooth'});
+$('next').onclick=()=>slider.scrollBy({left:step(),behavior:'smooth'});
+slider.addEventListener('scroll',ends,{passive:true});addEventListener('resize',ends);ends();
+addEventListener('scroll',move,{passive:true});addEventListener('resize',move);move();
+const words='<span>Metal pens</span><span>Plastic pens</span><span>Key chain pens</span><span>Packing materials</span>';
+document.querySelector('.band div').innerHTML=words.repeat(8);
+if('IntersectionObserver'in window){document.documentElement.classList.add('js');const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.1});all('.rv').forEach(e=>io.observe(e))}
+all('.card').forEach(c=>{c.onpointermove=e=>{if(calm)return;const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*8+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*8+'deg')}});
+all('[data-p]').forEach(b=>b.onclick=()=>{all('#tabs button').find(t=>t.textContent===b.dataset.p).click();$('models').scrollIntoView()});
+const PH={"2024/08/ADOOZO-24013":"images/0920a515b37a.jpg","2024/08/AMBASSDOR-23044":"images/5129d996aa0b.jpg","2024/08/AUTOSWIFT-23010":"images/18a06b0d9508.jpg","2024/08/AVEDA-24030":"images/02b007d2104f.jpg","2024/08/BEDOUIN-23033":"images/12567026f3e1.jpg","2024/08/BOFORS-23009":"images/1c43e4c8a5f9.jpg","2024/08/BOOST-23003":"images/7f5bc74a34ef.jpg","2024/08/BULLET-24031":"images/308dbe61c661.jpg","2024/08/CADLAB-23028":"images/af5eb8c27f1d.jpg","2024/08/CHAMP24006":"images/f9068d0fc9fa.jpg","2024/08/CLARIN-23004":"images/51b7a7c2999c.jpg","2024/08/DAN-STUDIO-24014":"images/9c50c0271686.jpg","2024/08/DOCKER-23016":"images/732c3fca0fc8.jpg","2024/08/DREAM-IPL-23007":"images/f8f4f09373d5.jpg","2024/08/ELECTRON-23019":"images/06985b66dab4.jpg","2024/08/ELEMENTS-23008":"images/16c4deea9961.jpg","2024/08/EQUINOX-24027":"images/c16d71517e34.jpg","2024/08/EROS-24015":"images/fa6db495b5a3.jpg","2024/08/EURO-23020":"images/5ec6ee6efdee.jpg","2024/08/EXXON-24005":"images/28b8275d5f30.jpg","2024/08/FOGG-24018":"images/19f07a85d880.jpg","2024/08/FREEDOM-24008":"images/b9cd16ebb15d.jpg","2024/08/HERO-24001":"images/e548d3a3a137.jpg","2024/08/ICE-CUBE-24010":"images/44a75b83040e.jpg","2024/08/JCB-24003":"images/5e5671f9cc52.jpg","2024/08/JUPITER-24007":"images/fa92573476c6.jpg","2024/08/LAVISH-24002":"images/8a9be0d496f6.jpg","2024/08/LIFE-STYLE-24029":"images/11e382a8e6a6.jpg","2024/08/LOGOUT-24017":"images/85d7518c5eeb.jpg","2024/08/MCLAREN-24028":"images/ac66468e25b9.jpg","2024/08/NVR-23002":"images/41a7fd643cfe.jpg","2024/08/NYKAA-24004":"images/26cfb6558329.jpg","2024/08/ORIENTAL-23013":"images/a2ed2b41a187.jpg","2024/08/PANTHER-23025":"images/119142d9f9cd.jpg","2024/08/PHONEIX-23034":"images/a4e9b8561877.jpg","2024/08/PLAYBOY-24011":"images/075f6bd638d7.jpg","2024/08/POLAR-CANADA-23030":"images/2f8f2051e28c.jpg","2024/08/PRIDE-24019":"images/483623eef3fc.jpg","2024/08/SEAGRAMS-24025":"images/50e184d39d12.jpg","2024/08/THROWBACK-24012":"images/27753548da5c.jpg","2024/08/VAT-69-23038":"images/2e5173b7e021.jpg","2024/08/VENTO-24009":"images/57eac77f4491.jpg","2024/08/YONEX-24022":"images/7fc34b71d1ae.jpg","2024/08/ZIPPO-24020":"images/dd6c91349301.jpg","2024/08/BRIGHT-HOME-24252":"images/7fb313f96f25.jpg","2024/08/CROSS-BOW-24250":"images/431338804c96.jpg","2024/08/DEN-STUDIO-24251":"images/6fc2f5b652e9.jpg","2024/08/ILIKA-24253":"images/129a50492e30.jpg","2024/08/LIVIK-24256":"images/a1004a617298.jpg","2024/08/MERCEDES-24260":"images/146edc85c044.jpg","2024/08/NEON-24257":"images/1029f4002181.jpg","2024/08/NOVOTEL-24249":"images/54fc5b04e884.jpg","2024/08/OMNI-24259":"images/04531a0803fd.jpg","2024/08/PANTHER-24254":"images/c5264b62bb65.jpg","2024/08/PRECIOUS-24255":"images/c6831b2337c2.jpg","2024/08/SUBWAY-24258":"images/964170531237.jpg","2024/08/ALLENSOLLY-24270":"images/034eb3249629.jpg","2024/08/ALPINE-BOX-24268":"images/8f2657715f64.jpg","2024/08/CARD-BOARD-BOX-24265":"images/0b5484bce514.jpg","2024/08/CARD-BOARD-MINI-24278":"images/3e15bc6d05a7.jpg","2024/08/CITI-FINANCIAL-24269":"images/3da8e32755bf.jpg","2024/08/COMVIVA-24267":"images/bb967546170f.jpg","2024/08/DIAMOND-CUT-24272":"images/42b98579a432.jpg","2024/08/GUTTHI-24273":"images/fc157427b10c.jpg","2024/08/HP-BLACK-24277":"images/903ef5487b18.jpg","2024/08/HP-TRANSPARENT-24276":"images/c3b8879274a0.jpg","2024/08/PVC-POUCH-24264":"images/6ecf31beaeb2.jpg","2024/08/SPORTEK-24271":"images/74d5c7b4c4ef.jpg","2024/08/STEEL-BOX-24274":"images/bbfb9f086f23.jpg","2024/08/STYLO-GOLD-24261":"images/77535d49dfaf.jpg","2024/08/STYLO-SILVER-24262":"images/d95d8b66ab1f.jpg","2024/08/VELVET-POUCH-24263":"images/0d5ebf0864fc.jpg","2024/08/VELVET-SPORTEK-24275":"images/d9e5e1031c43.jpg","2024/08/VERISIGN-WHITE-24266":"images/a7df4439fd64.jpg","2024/08/ALVIONI-24231":"images/3bebb01cd00f.jpg","2024/08/ARROW-24214":"images/48f629e97b90.jpg","2024/08/BATMAN-24232":"images/3830abf041a0.jpg","2024/08/BEAUTY-MANTRA-24223":"images/6a30b0ee0aea.jpg","2024/08/BIRA-91-24230":"images/092af98f7635.jpg","2024/08/BLACK-SMITH-23124":"images/38a83cd9599b.jpg","2024/08/BURGITOS-23084":"images/2388f17b8a1e.jpg","2024/08/CHAMPION-24205":"images/eac1bd97b60d.jpg","2024/08/COASTAL-23085":"images/c3888f6eb822.jpg","2024/08/CRANK-24226":"images/499671036ea4.jpg","2024/08/CRAVE-24220":"images/b8168d407323.jpg","2024/08/DISCORD-23133":"images/2ae7cb066f71.jpg","2024/08/ECONOON-23145":"images/857e840f7d2f.jpg","2024/08/EMOBILITY-24204":"images/85e268227c80.jpg","2024/08/EVOLVE-24225":"images/16d3d04be0b4.jpg","2024/08/FIDEK-23068":"images/adc5b8bf564a.jpg","2024/08/FIT-24202":"images/f25cc676a6a7.jpg","2024/08/FLORET-24234":"images/c3480c9dfe66.jpg","2024/08/GLISNER-23112":"images/b5435eb27c55.jpg","2024/08/GLOWMINUS-23086":"images/fdde20f3ea5d.jpg","2024/08/HACKER-24228":"images/3d94524b7c67.jpg","2024/08/HAMLET-23115":"images/c63ccf89196d.jpg","2024/08/HUBER-23121":"images/7bde50041429.jpg","2024/08/INFOCUS-24201":"images/881e828a0190.jpg","2024/08/INSPIRE-24210":"images/f85f291dfed6.jpg","2024/08/JULIA-23093":"images/2ac992a3bfd6.jpg","2024/08/JUST-CHILL-24211":"images/8336bb2e121b.jpg","2024/08/KELLY_S-FASHION-23078":"images/615bc8e0e3c2.jpg","2024/08/KIA-23157":"images/b1b75900d7d2.jpg","2024/08/KLUCKS-23149":"images/3a421002ebba.jpg","2024/08/KUBE-23067":"images/f1b583c24670.jpg","2024/08/LEEP-23065":"images/acce32e8fba3.jpg","2024/08/LOGITECH-24216":"images/fd1b932bea9f.jpg","2024/08/MAHINDRA-RISE-23075":"images/c764c5429fa5.jpg","2024/08/MEDIAFLY-24204":"images/a63906621f6e.jpg","2024/08/MIMAKI-24215":"images/b9e39f00f5e5.jpg","2024/08/MOIST-24207":"images/003e33e8b3e8.jpg","2024/08/NELSEN-23132":"images/52842cbc4fe1.jpg","2024/08/NEWSBOLT-23090":"images/e50553cc8a78.jpg","2024/08/NEXTECH-BLACK-23080":"images/dbcae3eecd73.jpg","2024/08/NUMERO-UNO-24229":"images/ece130794017.jpg","2024/08/ONE-CARE-24221":"images/6adb1d84d38a.jpg","2024/08/PANDA-23076":"images/7e2ea7166605.jpg","2024/08/PETAUK-23125":"images/d88250806d92.jpg","2024/08/PREDATOR-23105":"images/a6895c88a2f4.jpg","2024/08/REACH-24224":"images/d9f7d03f8832.jpg","2024/08/RED-BULL-24219":"images/e09b0cda9905.jpg","2024/08/RIVAL-23130":"images/d08f9b69191f.jpg","2024/08/ROAR-24233":"images/e2d33472f265.jpg","2024/08/ROCK-IT-23122":"images/4341585725fc.jpg","2024/08/ROLON-23069":"images/adf747dfde14.jpg","2024/08/RUMMY-23089":"images/8e8f6c985b60.jpg","2024/08/SAGE-23131":"images/6deec0c1cade.jpg","2024/08/SLACK-23066":"images/fbe380b1feff.jpg","2024/08/SOLVE-24206":"images/0e1ae40ecd3c.jpg","2024/08/SONET-24217":"images/c37e5bd46b83.jpg","2024/08/SOUND-24212":"images/8a90e8f79d6a.jpg","2024/08/SUNGLOW-23110":"images/7ce9c9bad4de.jpg","2024/08/TAB-23096":"images/b0224da442dc.jpg","2024/08/TARGET-24213":"images/924c5b6ade4f.jpg","2024/08/TODAY-IN-24209":"images/a451a6879934.jpg","2024/08/TOYSRUS-24203":"images/93161a662acc.jpg","2024/08/TREND-23114":"images/fdbe647eb1c1.jpg","2024/08/TRILL-24227":"images/c35551ca8109.jpg","2024/08/UNIQUE-23152":"images/4740c2a06813.jpg","2024/08/UPSUN-24218":"images/20ef255f114d.jpg","2024/08/URBAN-23106":"images/45c902f8d8c6.jpg","2024/08/VCONNECTION-23094":"images/d0a9e59cea3f.jpg","2024/08/VERMONT-23097":"images/5911fb49eef4.jpg","2024/08/VERONATION-23074":"images/f7fc20f8e8fd.jpg","2024/08/WAVE-MAKER-23141":"images/95b63b80e496.jpg","2024/08/ZHONGKE-24222":"images/09a6464d706e.jpg","2024/07/ARMOUR":"images/cfd029225f51.jpg","2024/07/AVENGER":"images/f033e9b6d81c.jpg","2024/07/BLAZE":"images/ab6e6e1317ef.jpg","2024/07/BROWNE":"images/f3a90666e1c7.jpg","2024/07/CANTICO":"images/0422b5067218.jpg","2024/07/CANVE":"images/f63aab1f6992.jpg","2024/07/CLEXO":"images/43f12de4993b.jpg","2024/07/CODE":"images/e41610d4e262.jpg","2024/07/COMFY":"images/eb6982a8d034.jpg","2024/07/CONDOR":"images/4e9a77ccef3b.jpg","2024/07/DATA-BRICKS":"images/058444c1d8e5.jpg","2024/07/DATE-MATE":"images/0d2d63de4359.jpg","2024/07/EASY-MONEY":"images/47056a580cb3.jpg","2024/07/EDEN":"images/9bef1f518017.jpg","2024/07/EMPIRE":"images/78d66393fc4c.jpg","2024/07/ENERGY":"images/0b493d808b38.jpg","2024/07/FANTASY":"images/740966683e01.jpg","2024/07/FLASH":"images/142becaed051.jpg","2024/07/FLEMING":"images/132b8d825a82.jpg","2024/07/FORCE":"images/cb7c8d162a8f.jpg","2024/07/GIFFORD":"images/f065fcec42a3.jpg","2024/07/HEART-BREAKER":"images/8f327bcf81e5.jpg","2024/07/HI-SCORE":"images/58f03a01b093.jpg","2024/07/HORIZON":"images/77d6722c6868.jpg","2024/07/INGRAM":"images/9293a5cd2582.jpg","2024/07/INTRIC":"images/531b37cc5b99.jpg","2024/07/KING_S-CROWN":"images/09502c2cba88.jpg","2024/07/LACOSTE":"images/ebbc37355787.jpg","2024/07/MACRON":"images/fe1115ba2fa8.jpg","2024/07/MACY":"images/54d47fbc611c.jpg","2024/07/MAKERBOT":"images/b4e72ec6bad4.jpg","2024/07/MARVEL":"images/36f091ceaa6e.jpg","2024/07/MAX":"images/b0be49ae2be8.jpg","2024/07/MOBOZI":"images/36325fd16f5e.jpg","2024/07/MOCA":"images/bafe9bf1627e.jpg","2024/07/NODE":"images/7b76dc6d7d98.jpg","2024/07/ORTHO":"images/c0d7ea1cf8be.jpg","2024/07/PLUTO":"images/7dcb2db142cb.jpg","2024/07/PYRAMID":"images/8a35e1e93814.jpg","2024/07/PYREX":"images/e8cc293f9507.jpg","2024/07/QUEEN":"images/fc9ab4e0b47e.jpg","2024/07/RABBIT":"images/d3b55396f6fd.jpg","2024/07/ROBOLOX":"images/9d28041cdd28.jpg","2024/07/SKATE-MATE":"images/08a597d1ec9e.jpg","2024/07/SMART":"images/f413c2b38d1e.jpg","2024/07/SQUARE":"images/43e515dd54b5.jpg","2024/07/STANTAC":"images/5c738a22b6fd.jpg","2024/07/SURGE":"images/d3d906229f5a.jpg","2024/07/SYMBIA":"images/85749a7a7c25.jpg","2024/07/SYNWOOD":"images/368404f061bf.jpg","2024/07/TODDLER_S":"images/a2abbaf363fd.jpg","2024/07/TRINET":"images/8f083c000b33.jpg","2024/07/UMG":"images/af28957cb7f4.jpg","2024/07/VIGORE":"images/c8e12926b845.jpg","2024/07/VIVID":"images/9a1515847155.jpg","2024/07/ZOHO":"images/47453734ecbc.jpg"},JC={"ARMOUR":"23095","AVENGER":"23070","BLACK-SMITH":"23124","BLAZE":"23071","BROWNE":"23128","BURGITOS":"23084","CANTICO":"23098","CANVE":"23153","CLEXO":"23155","COASTAL":"23085","CODE":"23104","COMFY":"23113","CONDOR":"23099","DATA-BRICKS":"23139","DATE-MATE":"23144","DISCORD":"23133","EASY-MONEY":"23158","ECONOON":"23145","EDEN":"23118","EMPIRE":"23108","ENERGY":"23140","FANTASY":"23119","FIDEK":"23068","FLASH":"23103","FLEMING":"23147","FORCE":"23156","GIFFORD":"23150","GLISNER":"23112","GLOWMINUS":"23086","HAMLET":"23115","HEART-BREAKER":"23077","HI-SCORE":"23072","HORIZON":"23151","HUBER":"23121","INGRAM":"23116","INTRIC":"23120","JULIA":"23093","KELLY_S-FASHION":"23078","KIA":"23157","KING_S-CROWN":"23100","KLUCKS":"23149","KUBE":"23067","LACOSTE":"23111","LEEP":"23065","MACRON":"23083","MACY":"23135","MAHINDRA-RISE":"23075","MAKERBOT":"23136","MARVEL":"23117","MAX":"23123","MOBOZI":"23088","MOCA":"23081","NELSEN":"23132","NEWSBOLT":"23090","NEXTECH-BLACK":"23080","NODE":"23134","ORTHO":"23148","PANDA":"23076","PETAUK":"23125","PLUTO":"23091","PREDATOR":"23105","PYRAMID":"23146","PYREX":"23143","QUEEN":"23138","RABBIT":"23101","RIVAL":"23130","ROBOLOX":"23137","ROCK-IT":"23122","ROLON":"23069","RUMMY":"23089","SAGE":"23131","SKATE-MATE":"23126","SLACK":"23066","SMART":"23142","SQUARE":"23102","STANTAC":"23109","SUNGLOW":"23110","SURGE":"23107","SYMBIA":"23092","SYNWOOD":"23073","TAB":"23096","TODDLER_S":"23082","TREND":"23114","TRINET":"23154","UMG":"23129","UNIQUE":"23152","URBAN":"23106","VCONNECTION":"23094","VERMONT":"23097","VERONATION":"23074","VIGORE":"23079","VIVID":"23087","WAVE-MAKER":"23141","ZOHO":"23127"};
+const data={'Plastic pens':'ADOOZO-24013 AMBASSDOR-23044 AUTOSWIFT-23010 AVEDA-24030 BEDOUIN-23033 BOFORS-23009 BOOST-23003 BULLET-24031 CADLAB-23028 CHAMP24006 CLARIN-23004 DAN-STUDIO-24014 DOCKER-23016 DREAM-IPL-23007 ELECTRON-23019 ELEMENTS-23008 EQUINOX-24027 EROS-24015 EURO-23020 EXXON-24005 FOGG-24018 FREEDOM-24008 HERO-24001 ICE-CUBE-24010 JCB-24003 JUPITER-24007 LAVISH-24002 LIFE-STYLE-24029 LOGOUT-24017 MCLAREN-24028 NVR-23002 NYKAA-24004 ORIENTAL-23013 PANTHER-23025 PHONEIX-23034 PLAYBOY-24011 POLAR-CANADA-23030 PRIDE-24019 SEAGRAMS-24025 THROWBACK-24012 VAT-69-23038 VENTO-24009 YONEX-24022 ZIPPO-24020',
+'Metal pens':'ALVIONI-24231 ARROW-24214 BATMAN-24232 BEAUTY-MANTRA-24223 BIRA-91-24230 BLACK-SMITH-23124 BURGITOS-23084 CHAMPION-24205 COASTAL-23085 CRANK-24226 CRAVE-24220 DISCORD-23133 ECONOON-23145 EMOBILITY-24204 EVOLVE-24225 FIDEK-23068 FIT-24202 FLORET-24234 GLISNER-23112 GLOWMINUS-23086 HACKER-24228 HAMLET-23115 HUBER-23121 INFOCUS-24201 INSPIRE-24210 JULIA-23093 JUST-CHILL-24211 KELLY_S-FASHION-23078 KIA-23157 KLUCKS-23149 KUBE-23067 LEEP-23065 LOGITECH-24216 MAHINDRA-RISE-23075 MEDIAFLY-24204 MIMAKI-24215 MOIST-24207 NELSEN-23132 NEWSBOLT-23090 NEXTECH-BLACK-23080 NUMERO-UNO-24229 ONE-CARE-24221 PANDA-23076 PETAUK-23125 PREDATOR-23105 REACH-24224 RED-BULL-24219 RIVAL-23130 ROAR-24233 ROCK-IT-23122 ROLON-23069 RUMMY-23089 SAGE-23131 SLACK-23066 SOLVE-24206 SONET-24217 SOUND-24212 SUNGLOW-23110 TAB-23096 TARGET-24213 TODAY-IN-24209 TOYSRUS-24203 TREND-23114 TRILL-24227 UNIQUE-23152 UPSUN-24218 URBAN-23106 VCONNECTION-23094 VERMONT-23097 VERONATION-23074 WAVE-MAKER-23141 ZHONGKE-24222',
+'Key chain pens':'BRIGHT-HOME-24252 CROSS-BOW-24250 DEN-STUDIO-24251 ILIKA-24253 LIVIK-24256 MERCEDES-24260 NEON-24257 NOVOTEL-24249 OMNI-24259 PANTHER-24254 PRECIOUS-24255 SUBWAY-24258',
+'Packing':'ALLENSOLLY-24270 ALPINE-BOX-24268 CARD-BOARD-BOX-24265 CARD-BOARD-MINI-24278 CITI-FINANCIAL-24269 COMVIVA-24267 DIAMOND-CUT-24272 GUTTHI-24273 HP-BLACK-24277 HP-TRANSPARENT-24276 PVC-POUCH-24264 SPORTEK-24271 STEEL-BOX-24274 STYLO-GOLD-24261 STYLO-SILVER-24262 VELVET-POUCH-24263 VELVET-SPORTEK-24275 VERISIGN-WHITE-24266'};
+const models=Object.entries(data).flatMap(([type,s])=>s.split(' ').map(raw=>{const[,n,code]=raw.match(/^(.*?)-?(\d{5})$/);return{type,code,name:n.replace('_','’').split('-').map(w=>w[0]+w.slice(1).toLowerCase()).join(' '),url:'https://foxlerpens.com/wp-content/uploads/2024/08/'+raw+(type==='Metal pens'&&code[0]==='2'&&code[1]==='3'?'':'-scaled')+'.jpg'}}));
+'ARMOUR AVENGER BLACK-SMITH BLAZE BROWNE BURGITOS CANTICO CANVE CLEXO COASTAL CODE COMFY CONDOR DATA-BRICKS DATE-MATE DISCORD EASY-MONEY ECONOON EDEN EMPIRE ENERGY FANTASY FIDEK FLASH FLEMING FORCE GIFFORD GLISNER GLOWMINUS HAMLET HEART-BREAKER HI-SCORE HORIZON HUBER INGRAM INTRIC JULIA KELLY_S-FASHION KIA KING_S-CROWN KLUCKS KUBE LACOSTE LEEP MACRON MACY MAHINDRA-RISE MAKERBOT MARVEL MAX MOBOZI MOCA NELSEN NEWSBOLT NEXTECH-BLACK NODE ORTHO PANDA PETAUK PLUTO PREDATOR PYRAMID PYREX QUEEN RABBIT RIVAL ROBOLOX ROCK-IT ROLON RUMMY SAGE SKATE-MATE SLACK SMART SQUARE STANTAC SUNGLOW SURGE SYMBIA SYNWOOD TAB TODDLER_S TREND TRINET UMG UNIQUE URBAN VCONNECTION VERMONT VERONATION VIGORE VIVID WAVE-MAKER ZOHO'.split(' ').forEach(raw=>{const name=raw.replace('_','\u2019').split('-').map(w=>w[0]+w.slice(1).toLowerCase()).join(' '),url='https://foxlerpens.com/wp-content/uploads/2024/07/'+raw+'.jpg';if(!models.some(x=>x.type==='Metal pens'&&x.name===name))models.push({type:'Metal pens',code:JC[raw],name,url})});
+const key=u=>u.split('/uploads/')[1].replace(/(-scaled)?\.jpg$/,'');
+models.forEach(m=>{m.url=PH[key(m.url)]||m.url});
+let tab='Plastic pens',limit=12;
+function list(){const q=$('find').value.trim().toLowerCase();const hit=models.filter(m=>q?(m.name+' '+m.code).toLowerCase().includes(q):m.type===tab);
+$('count').textContent=hit.length?`${hit.length} models`:'No model matches. Try another name or code.';
+$('cat').innerHTML=hit.slice(0,limit).map(m=>`<article class="item"><button class="shot" data-z="${models.indexOf(m)}" data-k="url" aria-label="Enlarge ${m.name}"><img src="${m.url}" alt="${m.name} ${m.code}" loading="lazy" onerror="this.parentNode.textContent='Photo unavailable'"></button><h3>${m.name}</h3><p>${m.type}${m.code?', code '+m.code:''}</p><button data-m="${m.name} ${m.code} (${m.type})">Enquire</button></article>`).join('');
+$('more').hidden=hit.length<=limit}
+$('tabs').innerHTML=Object.keys(data).map(k=>`<button aria-pressed="${k===tab}">${k}</button>`).join('');
+all('#tabs button').forEach(b=>b.onclick=()=>{tab=b.textContent;limit=12;$('find').value='';all('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));list()});
+$('find').oninput=()=>{limit=12;list()};
+$('more').onclick=()=>{limit+=24;list()};
+$('zoom').onclick=()=>$('zoom').close();
+$('cat').onclick=e=>{const z=e.target.closest('[data-z]');if(z){$('big').src=models[z.dataset.z][z.dataset.k];$('zoom').showModal();return}if(e.target.dataset.m){order(e.target.dataset.m)}};
+list();
+const packName=m=>m.name+' '+m.code;
+const choice=(v,label,img)=>`<label><input type="radio" name="pack" value="${v}" required>${img?`<img src="${img}" alt="" loading="lazy">`:''}<span>${label}</span></label>`;
+$('packs').innerHTML=choice('No packing','No packing')+choice('Please suggest','Suggest one for me')+models.filter(m=>m.type==='Packing').map(m=>choice(packName(m),packName(m),m.url)).join('');
+function order(product){const isPack=product.endsWith('(Packing)');$('oform').reset();$('item').value=product;$('otitle').textContent=product;
+$('pstep').hidden=isPack;all('#packs input').forEach(i=>i.disabled=isPack);$('qlabel').textContent=(isPack?'':'2. ')+'Enter quantity';$('order').showModal();$('order').scrollTop=0}
+$('oclose').onclick=()=>$('order').close();
+$('oform').onsubmit=e=>{e.preventDefault();const p=document.querySelector('#packs input:checked');
+$('pack').value=p?p.value:'';$('qty').value=$('oqty').value;wa();$('order').close()};
+$('name').oninput=e=>all('.barrel').forEach(b=>b.textContent=e.target.value.toUpperCase()||'YOUR COMPANY');
+const enquiry=()=>`Enquiry for Foxler Pens\nName on pen: ${$('name').value||'-'}\nProduct: ${$('item').value||'-'}\nPacking: ${$('pack').value||'-'}\nQuantity: ${$('qty').value||'-'}\nNotes: ${$('msg').value||'-'}`;
+const wa=()=>open('https://wa.me/918727020048?text='+encodeURIComponent(enquiry()),'_blank','noopener');
+$('wa').onclick=wa;
+</script>
+</body>
+</html>
